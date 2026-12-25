@@ -1,0 +1,123 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Todo Application</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<div class="container mt-3">
+
+    <h3 class="pt-5">Todo Application</h3>
+    <h4>Date</h4>
+    <p>{% now "jS F Y" %}</p>
+
+    <!-- Main Row -->
+    <div class="row">
+
+        <!-- Pending Tasks - Left Side -->
+        <div class="col-md-7 col-lg-7">
+
+            {% for task in tasks %}
+
+            <div class="card mb-2">
+                <div class="card-body">
+
+                    {{ task.tasks }}
+
+                    <span style="float:right;">
+
+                        <a href="{% url 'complete' task.id %}" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Mark as Done
+                        </a>
+
+                        <a href="{% url 'deleteData' task.id %}" class="btn btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                        <a href="{% url 'updateData' task.id %}" class="btn btn-primary">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+
+                    </span>
+
+                </div>
+            </div>
+
+            {% empty %}
+            <p>No tasks available.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Completed Tasks - Right Side -->
+        <div class="col-md-5">
+
+            <h5>Completed Tasks</h5>
+            {% for task in completed_task %}
+
+            <div class="card">
+                <div class="card-body">
+                  {{task.tasks}}
+                  <span style="float:right;">
+
+                        <a href="{% url 'incomplete' task.id %}" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Mark as UNDone
+                        </a>
+
+                        <a href="{% url 'deleteData' task.id %}" class="btn btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+
+                        <a href="{% url 'updateData' task.id %}" class="btn btn-primary">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Add Task Form -->
+    <div class="row mt-4">
+
+        <div class="col-md-7">
+
+            <form action="{% url 'addTask' %}" method="POST">
+
+                {% csrf_token %}
+
+                <div class="input-group">
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Add a task"
+                           name="task">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-plus-square"></i> Add
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
